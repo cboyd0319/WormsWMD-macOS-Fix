@@ -1601,6 +1601,7 @@ do_dry_run() {
     print_dry_run "Update image format plugins"
     print_dry_run "Update Info.plist metadata (bundle ID, HiDPI, min version)"
     print_dry_run "Secure config URLs (HTTP→HTTPS, disable internal URLs)"
+    print_dry_run "Install GameController gamepad bridge (scripts/08_install_gamepad_fix.sh)"
     print_dry_run "Apply ad-hoc code signature (codesign --deep --sign -)"
     print_dry_run "Strictly verify the ad-hoc signature before committing"
     print_dry_run "Verify the complete runtime"
@@ -1732,6 +1733,10 @@ do_fix() {
     print_substep "Build directory: $BUILD_DIR"
     chmod +x "$SCRIPTS_DIR/01_build_agl_stub.sh"
     "$SCRIPTS_DIR/01_build_agl_stub.sh"
+
+    print_step "Building GameController gamepad bridge..."
+    chmod +x "$SCRIPTS_DIR/08_install_gamepad_fix.sh"
+    "$SCRIPTS_DIR/08_install_gamepad_fix.sh" --build-only
 
     print_success "Pre-flight checks passed!"
 
@@ -1931,6 +1936,21 @@ do_fix() {
             done || true
             return 1
         fi
+    fi
+
+    # Install GameController gamepad bridge into Contents/Frameworks + main Mach-O
+    print_step "Installing GameController gamepad bridge..."
+    local gamepad_output
+    if gamepad_output=$("$SCRIPTS_DIR/08_install_gamepad_fix.sh" --install 2>&1); then
+        echo "$gamepad_output" | while read -r line; do
+            [[ -n "$line" ]] && print_substep "$line"
+        done
+    else
+        print_error "Gamepad bridge installation failed"
+        echo "$gamepad_output" | head -10 | while read -r line; do
+            [[ -n "$line" ]] && print_substep "$line"
+        done || true
+        return 1
     fi
 
     # ============================================================

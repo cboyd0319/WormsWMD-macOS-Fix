@@ -32,6 +32,7 @@ the plan before continuing.
 ## Current Plans
 
 - [Security remediation PR 4: delivery and provenance](2026-08-27-security-remediation-pr4-delivery-provenance.md) - completed
+- [GameController gamepad bridge](2026-12-08-gamepad-bridge.md) - completed
   scoped SBOM/scanner evidence, deterministic Qt build, source lock, and release
   privilege separation and an attested protected-build candidate.
 - [Security remediation PR 3: player and runtime safety](2026-08-27-security-remediation-pr3-player-runtime-safety.md) - completed
