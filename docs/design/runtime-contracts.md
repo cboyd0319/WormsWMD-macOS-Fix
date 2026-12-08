@@ -43,9 +43,9 @@ The main installer runs the fix scripts in this logical order:
 5. `scripts/06_fix_info_plist.sh` - update bundle metadata and display flags.
 6. `scripts/07_fix_config_urls.sh` - upgrade known HTTP URLs and disable
    internal/staging URLs.
-7. Apply and strictly verify the ad-hoc signature on the complete fixed bundle.
-8. `scripts/05_verify_installation.sh` - verify framework, plugin, dependency,
-   metadata, code-signing, quarantine, and config URL state.
+7. `scripts/08_install_gamepad_fix.sh` - build/install `libworms_gamepad.dylib` + `LC_LOAD_DYLIB`.
+8. Apply and strictly verify the ad-hoc signature on the complete fixed bundle.
+9. `scripts/05_verify_installation.sh` - verify frameworks, deps, metadata, signing, quarantine, and URLs.
 
 Strict signing remains inside rollback. Standalone checks use deep/strict state:
 invalid complete fixes fail, original apps remain repairable, and recursive

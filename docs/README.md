@@ -112,6 +112,8 @@ current when adding, moving, renaming, or deleting Markdown files.
     harness tightening, live Steam validation, and final hardening.
 - [macOS 27 Golden Gate compatibility plan](exec-plans/2026-06-22-macos-27-golden-gate.md)
   - full-repo compatibility and release-gate pass for macOS 27.
+- [GameController gamepad bridge plan](exec-plans/2026-12-08-gamepad-bridge.md)
+  - lightweight `GameController` IOHID bridge for Xbox/modern controllers.
 - [Cheat sheet supply-chain hardening plan](exec-plans/2026-06-18-cheatsheet-supply-chain-hardening.md)
   - follow-up for Qt 5.15.x pinning, security cheat-sheet findings,
     and pre-release supply-chain readiness.
